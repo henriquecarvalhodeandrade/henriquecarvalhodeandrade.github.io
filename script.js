@@ -4,11 +4,10 @@ const translations = {
     navWork: "Projetos",
     navFocus: "Interesses",
     navContact: "Contato",
-    letsTalk: "Vamos conversar",
+    letsTalk: "Vamos conversar <span>↗</span>",
     availability: "Construindo minha trajetória em tecnologia",
     heroTitle: 'Tecnologia com<br><span>curiosidade e propósito.</span>',
-    heroDescription:
-      "Sou Henrique, estudante de Análise e Desenvolvimento de Sistemas, interessado em desenvolvimento, sistemas Linux e cibersegurança. Gosto de aprender construindo e compartilhar o que descubro.",
+    heroDescription: "Olá, me chamo Henrique! Se aconchega aíkk! <br><br> Estudante de ADS, apaixonado por tecnologia, jogos e animes e por Deus, acima de tudo! Gosto de aprender assuntos novos relacionados à tecnologia e compartilhar a minha forma de como resolver alguns problemas.",
     seeProjects: "Ver projetos",
     heroCardLabel: "Desenvolvimento · Segurança",
     heroPhotoAlt: "Foto de Henrique",
@@ -16,12 +15,10 @@ const translations = {
     introLabel: "UM POUCO SOBRE O QUE FAÇO",
     introText:
       "Exploro a tecnologia pela prática — do código à infraestrutura, sempre com atenção à segurança.",
-    aboutEyebrow: "SOBRE",
+    aboutEyebrow: "MEU CAPRICHO",
     aboutTitle: "Aprender, testar,<br>entender de verdade.",
-    aboutLead:
-      "Acredito que a melhor forma de aprender tecnologia é colocar a mão na massa: investigar problemas, experimentar soluções e documentar o processo.",
-    aboutBody:
-      "Atualmente curso Análise e Desenvolvimento de Sistemas no IFSP – Campus Jacareí. Tenho direcionado meus estudos para cibersegurança, com interesse em sistemas Linux, redes, criptografia e práticas de segurança defensiva e ofensiva.",
+    aboutLead: "Levo comigo que: não há forma melhor de saber se você aprendeu algo do que tentar ensinar isto para alguém.",
+    aboutBody: "Além de talvez compartilhar algo novo com o público, você gera a discussão do devido assunto, podendo levar novos ensinamentos para casa.",
     factOne: "Desenvolvimento e programação",
     factTwo: "Sistemas Linux e infraestrutura",
     factThree: "Cibersegurança e criptografia",
@@ -44,14 +41,13 @@ const translations = {
     focusLead:
       "Áreas que venho estudando e ferramentas que fazem parte da minha rotina de aprendizado.",
     learningTitle: "Em desenvolvimento",
-    learningText:
-      "Aprofundando fundamentos de redes e segurança por meio de estudos estruturados e projetos práticos.",
-    creatorTitle: "Aprender também é compartilhar.",
+    learningText: "Aprofundando fundamentos de redes e segurança por meio de estudos estruturados e projetos práticos. Visando tornar-me Engenheiro em Segurança",
+    creatorTitle: "Compartilhar também é aprender",
     creatorText:
       "No Rique DeCoder, transformo estudos e experiências em conteúdo sobre programação e tecnologia.",
     visitChannel: "Conhecer o canal",
     contactEyebrow: "CONTATO",
-    contactTitle: "Vamos construir<br>algo interessante?",
+    contactTitle: "Quer conversar <br>comigo?",
     contactText:
       "Estou aberto a conversas, conexões e oportunidades na área de tecnologia e cibersegurança.",
     contactCta: "Entre em contato pelo LinkedIn ↗",
@@ -69,11 +65,10 @@ const translations = {
     navWork: "Projects",
     navFocus: "Focus",
     navContact: "Contact",
-    letsTalk: "Let's talk",
+    letsTalk: "Let's talk <span>↗</span>",
     availability: "Building my path in technology",
     heroTitle: 'Technology with<br><span>curiosity and purpose.</span>',
-    heroDescription:
-      "I'm Henrique, a Systems Analysis and Development student interested in software development, Linux systems, and cybersecurity. I enjoy learning by building and sharing what I discover.",
+    heroDescription: "Hi, I'm Henrique! Make yourself at home! <br><br> ADS student, passionate about technology, games, anime and, above all, God! I enjoy learning new tech topics and sharing how I solve problems.",
     seeProjects: "Explore projects",
     heroCardLabel: "Development · Security",
     heroPhotoAlt: "Photo of Henrique",
@@ -81,12 +76,10 @@ const translations = {
     introLabel: "A LITTLE ABOUT WHAT I DO",
     introText:
       "I explore technology through practice — from code to infrastructure, always keeping security in mind.",
-    aboutEyebrow: "ABOUT",
+    aboutEyebrow: "MY CRAFT",
     aboutTitle: "Learn, experiment,<br>understand deeply.",
-    aboutLead:
-      "I believe the best way to learn technology is to get hands-on: investigate problems, experiment with solutions, and document the process.",
-    aboutBody:
-      "I'm currently studying Systems Analysis and Development at IFSP – Jacareí campus, Brazil. My studies are increasingly focused on cybersecurity, with interests in Linux systems, networking, cryptography, and defensive and offensive security practices.",
+    aboutLead: "I live by this: there is no better way to know whether you've learned something than to try teaching it to someone.",
+    aboutBody: "Besides maybe sharing something new with the audience, you spark a discussion on the topic and can take new lessons home.",
     factOne: "Software development and programming",
     factTwo: "Linux systems and infrastructure",
     factThree: "Cybersecurity and cryptography",
@@ -109,14 +102,13 @@ const translations = {
     focusLead:
       "Areas I'm studying and tools that are part of my learning routine.",
     learningTitle: "Currently learning",
-    learningText:
-      "Strengthening networking and security fundamentals through structured learning and hands-on projects.",
-    creatorTitle: "Learning is also about sharing.",
+    learningText: "Strengthening networking and security fundamentals through structured learning and hands-on projects. Aiming to become a Security Engineer.",
+    creatorTitle: "Sharing is also learning",
     creatorText:
       "Through Rique DeCoder, I turn studies and experiences into content about programming and technology.",
     visitChannel: "Visit the channel",
     contactEyebrow: "CONTACT",
-    contactTitle: "Let's build<br>something meaningful.",
+    contactTitle: "Want to talk <br>with me?",
     contactText:
       "I'm open to conversations, connections, and opportunities in technology and cybersecurity.",
     contactCta: "Get in touch on LinkedIn ↗",
@@ -133,14 +125,38 @@ const translations = {
 
 let currentLanguage = "pt";
 const languageToggle = document.getElementById("languageToggle");
+const BR_TIMEZONES = /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Boa_Vista|Araguaina|Maceio|Santarem|Eirunepe|Noronha)$/;
+
+function detectLanguage() {
+  try {
+    const saved = localStorage.getItem("portfolio-language");
+    if (saved === "pt" || saved === "en") return saved;
+  } catch (_) {}
+
+  const languages = navigator.languages && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language];
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  const isBrazilian =
+    languages.some((lang) => /^pt(-BR)?$/i.test(lang)) || BR_TIMEZONES.test(timeZone);
+
+  return isBrazilian ? "pt" : "en";
+}
 
 function setLanguage(language) {
   currentLanguage = language;
   document.documentElement.lang = language === "pt" ? "pt-BR" : "en-US";
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const text = translations[language][element.dataset.i18n];
+    if (text) element.innerHTML = text;
+  });
+
   document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
     const key = element.dataset.i18nAlt;
     if (translations[language][key]) element.alt = translations[language][key];
-});
+  });
+
   languageToggle.textContent = language === "pt" ? "pt-br" : "en-us";
   terminalInput.placeholder = translations[language].terminalPlaceholder;
   terminalInput.setAttribute("aria-label", translations[language].terminalInputLabel);
@@ -154,7 +170,9 @@ function setLanguage(language) {
 }
 
 languageToggle.addEventListener("click", () => {
-  setLanguage(currentLanguage === "pt" ? "en" : "pt");
+  const next = currentLanguage === "pt" ? "en" : "pt";
+  setLanguage(next);
+  try { localStorage.setItem("portfolio-language", next); } catch (_) {}
 });
 
 const themeToggle = document.getElementById("themeToggle");
@@ -170,10 +188,13 @@ function setTheme(theme) {
   );
   themeToggle.firstElementChild.textContent = isDark ? "☀" : "☾";
   themeColor.content = isDark ? "#171916" : "#f7f7f5";
-  localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+  try { localStorage.setItem("portfolio-theme", isDark ? "dark" : "light"); } catch (_) {}
 }
 
-setTheme(localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light");
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
+setTheme(savedTheme === "dark" ? "dark" : "light");
+
 themeToggle.addEventListener("click", () => {
   setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
@@ -388,3 +409,5 @@ applyMotionPreference(reducedMotionQuery.matches);
 reducedMotionQuery.addEventListener("change", (event) => {
   applyMotionPreference(event.matches);
 });
+
+setLanguage(detectLanguage());
